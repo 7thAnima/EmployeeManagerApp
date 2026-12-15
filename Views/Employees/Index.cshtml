@@ -1,0 +1,21 @@
+@model IEnumerable<Employee>
+@{ ViewData["Title"] = "Employees"; }
+<div class="heading"><div><h1>Employees</h1><p>Manage employee records stored in SQL Server.</p></div><a class="btn primary" asp-action="Create">Add New Employee</a></div>
+<div class="panel table-wrap">
+<table>
+    <thead><tr><th>ID</th><th>Full Name</th><th>Department</th><th>Salary</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td><td>@item.FullName</td><td>@item.Department</td><td>@item.Salary.ToString("N2")</td>
+            <td class="actions"><a asp-action="Edit" asp-route-id="@item.Id" class="btn">Edit</a> <a asp-action="Details" asp-route-id="@item.Id" class="btn">Details</a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn danger-outline">Delete</a></td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="5" class="empty">No employee records yet. Add an employee to get started.</td></tr>
+    }
+    </tbody>
+</table>
+</div>

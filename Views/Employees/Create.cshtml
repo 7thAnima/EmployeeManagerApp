@@ -1,0 +1,11 @@
+@model Employee
+@{ ViewData["Title"] = "Add Employee"; }
+<h1>Add Employee</h1>
+<form asp-action="Create" method="post" class="panel form-panel">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="field"><label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="field"><label asp-for="Department"></label><input asp-for="Department" /><span asp-validation-for="Department" class="text-danger"></span></div>
+    <div class="field"><label asp-for="Salary"></label><input asp-for="Salary" type="number" step="0.01" /><span asp-validation-for="Salary" class="text-danger"></span></div>
+    <button type="submit" class="btn primary">Create</button>
+    <a asp-action="Index" class="btn">Back to List</a>
+</form>
