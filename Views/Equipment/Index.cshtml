@@ -1,0 +1,29 @@
+@model IEnumerable<Equipment>
+@{ ViewData["Title"] = "Equipment"; }
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h1>Equipment</h1>
+    <a asp-action="Create" class="btn btn-primary">Add equipment</a>
+</div>
+@if (TempData["Message"] != null) { <p>@TempData["Message"]</p> }
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead><tr><th>ID</th><th>Item name</th><th>Category</th><th>Price (PHP)</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td><td>@item.ItemName</td><td>@item.Category</td>
+            <td>@item.Price.ToString("N2")</td>
+            <td>
+                <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="5">No equipment yet. Choose Add equipment to enter the first item.</td></tr>
+    }
+    </tbody>
+</table>
+</div>

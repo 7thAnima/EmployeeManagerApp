@@ -18,7 +18,6 @@ namespace EmployeeManagerApp.Models
         [Range(1, 1000000)]
         public decimal Salary { get; set; }
 
-        // Business logic for annual bonus
         public decimal CalculateAnnualBonus()
         {
             if (Salary < 0)

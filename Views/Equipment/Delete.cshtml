@@ -1,0 +1,9 @@
+@model Equipment
+@{ ViewData["Title"] = "Delete equipment"; }
+<h1>Delete equipment?</h1>
+<p>Remove <strong>@Model.ItemName</strong> (@Model.Category, PHP @Model.Price.ToString("N2")) from the inventory?</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a asp-action="Index" class="btn btn-light">Cancel</a>
+</form>

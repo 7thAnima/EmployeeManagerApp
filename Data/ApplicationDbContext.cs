@@ -9,6 +9,7 @@ public class ApplicationDbContext : DbContext
         : base(options) { }
 
     public DbSet<Employee> Employees { get; set; } = null!;
+    public DbSet<Equipment> Equipment { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
